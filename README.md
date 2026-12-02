@@ -1,20 +1,21 @@
 # AI Models
 
-Repositori penyimpanan aset model AI (ONNX & TensorFlow.js) yang dipakai untuk fitur pemrosesan media berbasis browser di **AWAN Hub**.
+Kumpulan aset model ONNX dan TensorFlow.js yang dipakai buat fitur media tools di **AWAN Hub** (jalan full di browser tanpa API key).
 
 ## Daftar Model
 
-### Remove Background
-* `selfie_segmenter.onnx` — Segmentasi potret ringan dan cepat.
-* `modnet.onnx` — Pemisahan subjek dan latar belakang potret presisi tinggi.
-* `rvm_mobilenetv3_fp32.onnx` — *Robust Video Matting* untuk pemisahan subjek yang lebih halus.
+### Background Removal
+- `selfie_segmenter.onnx` — Potret ringan & cepat
+- `modnet.onnx` — Potret & objek umum
+- `rvm_mobilenetv3_fp32.onnx` — Video background removal
 
-### Media Upscaler
-* `span4x_128/` (`model.json` & `group1-shard1of1.bin`) — Model *super-resolution* SPAN 4x untuk meningkatkan resolusi gambar/video.
+### Media Upscaler (4x)
+- `span4x_128/` — Mode cepat (default, aman buat foto & video)
+- `esrgan_medium_4x/` — Mode detail tinggi (khusus foto)
 
 ### Video Interpolation
-* `rife47_ensemble_True_scale_1_sim.onnx` — Model RIFE v4.7 untuk interpolasi *frame* video.
+- `rife47_ensemble_True_scale_1_sim.onnx` — RIFE v4.7 buat nambah kehalusan frame
 
-## Penggunaan
-
-Seluruh model dimuat secara langsung di sisi klien (*client-side*) menggunakan ONNX Runtime Web dan TensorFlow.js tanpa memerlukan kunci API eksternal.
+## Base URL
+```text
+[https://raw.githubusercontent.com/gueawan/ai-models/main/](https://raw.githubusercontent.com/gueawan/ai-models/main/)<nama-file-atau-folder>
